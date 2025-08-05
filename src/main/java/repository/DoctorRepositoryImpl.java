@@ -42,4 +42,12 @@ public class DoctorRepositoryImpl implements IDoctorRepository {
         this.entityManager.remove(this.buscarPorId(id));
     }
 
+    @Override
+    public Doctor buscarPorCedula(String cedula) {
+        TypedQuery<Doctor> mQ = this.entityManager.createQuery("SELECT d FROM Doctor d WHERE d.cedula = :cedula",
+                Doctor.class);
+        mQ.setParameter("cedula", cedula);
+        return mQ.getSingleResult();
+    }
+
 }

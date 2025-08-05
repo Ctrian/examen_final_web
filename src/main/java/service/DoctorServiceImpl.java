@@ -38,4 +38,9 @@ public class DoctorServiceImpl implements IDoctorService {
         this.doctorRepository.eliminar(id);
     }
 
+    @Override
+    public Doctor encontrarPorCedula(String cedula) {
+        return this.doctorRepository.buscarPorCedula(cedula);
+    }
+
 }

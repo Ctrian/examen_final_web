@@ -38,4 +38,9 @@ public class PacienteServiceImpl implements IPacienteService {
         this.pacienteRepository.eliminar(id);
     }
 
+    @Override
+    public Paciente encontrarPorCedula(String cedula) {
+        return this.pacienteRepository.buscarPorCedula(cedula);
+    }
+
 }

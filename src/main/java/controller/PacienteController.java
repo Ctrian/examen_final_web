@@ -2,6 +2,8 @@ package controller;
 
 import java.util.List;
 
+import org.eclipse.microprofile.openapi.annotations.parameters.RequestBody;
+
 import jakarta.inject.Inject;
 import jakarta.ws.rs.Consumes;
 import jakarta.ws.rs.GET;
@@ -28,6 +30,12 @@ public class PacienteController {
     }
 
     @GET
+    @Path("/cedula/{cedula}")
+    public Paciente encontrarPorId(@PathParam("cedula") String cedula) {
+        return this.pacienteService.encontrarPorCedula(cedula);
+    }
+
+    @GET
     @Path("")
     public List<Paciente> encontrarTodos() {
         return this.pacienteService.encontrarTodos();
@@ -35,7 +43,7 @@ public class PacienteController {
 
     @POST
     @Path("")
-    public void crearPaciente(Paciente Paciente) {
+    public void crearPaciente(@RequestBody Paciente Paciente) {
         this.pacienteService.guardar(Paciente);
     }
 }

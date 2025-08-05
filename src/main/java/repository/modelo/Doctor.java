@@ -2,6 +2,9 @@ package repository.modelo;
 
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -31,11 +34,11 @@ public class Doctor {
     @Column(name = "doct_genero")
     private String genero;
 
-    @OneToMany(mappedBy = "doctor")
+    @OneToMany(mappedBy = "doctor", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonIgnoreProperties("doctor")
     private List<Cita> citas;
 
     /* Getters y Setters */
-
     public Integer getId() {
         return id;
     }

@@ -4,6 +4,7 @@ import java.util.List;
 
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.NoResultException;
 import jakarta.persistence.PersistenceContext;
 import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
@@ -40,6 +41,19 @@ public class PacienteRepositoryImpl implements IPacienteRepository {
     @Override
     public void eliminar(Integer id) {
         this.entityManager.remove(this.buscarPorId(id));
+    }
+
+    @Override
+    public Paciente buscarPorCedula(String cedula) {
+        try {
+            TypedQuery<Paciente> mQ = this.entityManager.createQuery(
+                    "SELECT p FROM Paciente p WHERE p.cedula = :cedula",
+                    Paciente.class);
+            mQ.setParameter("cedula", cedula);
+            return mQ.getSingleResult();
+        } catch (NoResultException e) {
+            return null;
+        }
     }
 
 }

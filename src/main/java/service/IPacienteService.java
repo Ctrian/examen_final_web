@@ -7,6 +7,8 @@ import repository.modelo.Paciente;
 public interface IPacienteService {
     public Paciente encontrarPorId(Integer id);
 
+    public Paciente encontrarPorCedula(String cedula);
+
     public List<Paciente> encontrarTodos();
 
     public void guardar(Paciente Paciente);
